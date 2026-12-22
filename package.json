@@ -1,0 +1,45 @@
+{
+  "name": "axorail-mcp-audit",
+  "version": "0.1.0",
+  "description": "Zero-dependency CLI and GitHub Action to audit remote MCP endpoints for schema token bloat, missing tool annotations, RFC 9728/8414 OAuth discovery, and CORS/Origin safety.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "axorail-mcp-audit": "bin/axorail-mcp-audit.mjs"
+  },
+  "exports": {
+    ".": "./src/audit.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/audit.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "oauth",
+    "security",
+    "token-budget",
+    "axorail",
+    "ai-agents",
+    "cli"
+  ],
+  "homepage": "https://axorail.com/methodology/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imtiazrayhan/axorail-mcp-audit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/imtiazrayhan/axorail-mcp-audit/issues"
+  },
+  "author": "Axorail <contact@axorail.com>"
+}

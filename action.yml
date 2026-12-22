@@ -1,0 +1,28 @@
+name: 'Axorail MCP Audit'
+description: 'Audit a remote MCP endpoint in CI for schema token budget, tool annotations, RFC 9728/8414 OAuth discovery, and CORS safety.'
+inputs:
+  endpoint:
+    description: 'Remote Streamable HTTP MCP endpoint URL'
+    required: true
+  max-tokens:
+    description: 'Fail the check if estimated first-page tool metadata tokens exceed this budget'
+    required: false
+    default: ''
+  fail-on-wildcard-cors:
+    description: 'Fail if Access-Control-Allow-Origin is * or reflects an untrusted Origin'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run axorail-mcp-audit
+      shell: bash
+      run: |
+        ARGS=("${{ inputs.endpoint }}")
+        if [ -n "${{ inputs.max-tokens }}" ]; then
+          ARGS+=(--max-tokens "${{ inputs.max-tokens }}")
+        fi
+        if [ "${{ inputs.fail-on-wildcard-cors }}" = "true" ]; then
+          ARGS+=(--fail-on-wildcard-cors)
+        fi
+        node "${{ github.action_path }}/bin/axorail-mcp-audit.mjs" "${ARGS[@]}"
